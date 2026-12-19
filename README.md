@@ -55,5 +55,5 @@ flowchart LR
 
 ## Recognition
 * **3rd Place, MSKÜ Hackathon (2026):** Built and pitched the working SmartWaste prototype under strict time constraints.
-* **EIT Jumpstarter 2026 (Urban Mobility Cohort):** Selected into the Urban Mobility cohort as Team Passione.
+* **EIT Jumpstarter 2026 (Smart Cities & Urban Mobility Cohort):** Selected into the Smart Cities &  Urban Mobility cohort as Team Passione.
 <img width="225" height="212" alt="urban" src="https://github.com/user-attachments/assets/036628c2-56a8-470a-9617-20da6a889d27" />
