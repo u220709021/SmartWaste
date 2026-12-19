@@ -34,6 +34,7 @@ flowchart LR
 * **IoT Layer:** Hardware-agnostic ultrasonic sensor ingestion
 
 ## Visual Previews
+- **Demo Video:** [Watch the Live Prototype Demo](https://youtu.be/M6VN0sOYjSo)
 ![Driver Dashboard](assets/dashboard.png) 
 ![Route Optimization Comparison](assets/route-comparison.png)
 
