@@ -1,43 +1,57 @@
 # SmartWaste — AI & IoT Municipal Waste Route Optimization
 
-> **3rd Place — MSKÜ Hackathon** | **EIT Jumpstarter 2026 (Urban Mobility Cohort) — Team Passione**
+> **3rd Place — MSKÜ Hackathon 2026** | **EIT Jumpstarter 2026 (Urban Mobility Cohort) — Team Passione**
 >
-> *Note: This is a public architecture showcase repository. The production codebase, proprietary datasets, and commercial deployment assets are kept private.*
+> *Note: This is a public architecture showcase repository. The production codebase and commercial pitch materials are kept private.*
 
 ## Overview
-Coastal and urban municipalities rely heavily on static waste-collection schedules, causing fuel waste on half-empty bins and overflow in high-density zones. **SmartWaste** replaces fixed collection routes with a hardware-agnostic, AI-driven SaaS platform that forecasts container fill levels and dynamically optimizes collection paths.
+Coastal and urban municipalities rely heavily on static waste-collection schedules, leading to wasted fuel on under-filled bins and overflow in high-density zones. **SmartWaste** is a prototype SaaS platform that replaces fixed schedules with dynamic, fill-level-driven collection routing and real-time driver guidance.
+
+## My Role (Team Project)
+Built collaboratively as part of **Team Passione**:
+* **Frontend & Dashboard Development:** Built the React-based web operator interface and driver tablet dashboard (live map tracking, fill-threshold controls, anomaly alert panels, and route navigation view).
+* **System Integration:** Connected the frontend dashboards with the Python / Google OR-Tools routing backend to visualize dynamically calculated routes and stop updates.
+* **Product & Pitching:** Served as designated team representative for **EIT Jumpstarter 2026 (Urban Mobility Cohort)**, co-developing and presenting the technical architecture and scalability pitch.
 
 ## System Architecture
 ```mermaid
 flowchart LR
-    A[Ultrasonic IoT Sensors<br/>Fill-Level Telemetry] --> B[Predictive AI Module<br/>3-Hour Fill Forecasting]
-    B --> C[Google OR-Tools Engine<br/>Dynamic VRP Solver]
-    C --> D[React Driver Dashboard<br/>Live Route & Stop Updates]
-    D --> E[Google Maps Sync<br/>Turn-by-Turn Navigation]
+    A["Simulated IoT Sensors<br>150 Fethiye Bins (FET-SYN)"] --> B["Threshold Filter & Anomaly Rules<br>Fill >= 70% & Flatline Detection"]
+    B --> C["Google OR-Tools Engine<br>Dynamic VRP Solver (Backend)"]
+    C --> D["React Operator & Driver UI<br>Live Map, Alerts & Route Updates"]
+    D --> E["Navigation Sync<br>Turn-by-Turn Driver Guidance"]
 ```
 
-## Optimization Approach (Google OR-Tools)
-* **Proactive Filtering:** Predictive models estimate bin fill levels **3 hours ahead**, excluding low-fill containers from the active collection graph.
-* **Vehicle Routing Problem (VRP):** A Python-based Google OR-Tools solver computes minimum-cost paths across selected stops while respecting vehicle capacity and operational time constraints.
-* **Driver Execution:** Calculated routes are pushed to a React-based tablet interface synchronized with Google Maps for real-time navigation.
+## Prototype Implementation vs. Planned Roadmap
+* **Dynamic Route Optimization (Implemented):** A Python backend powered by **Google OR-Tools** solves the Vehicle Routing Problem (VRP) over containers exceeding the operator-defined fill threshold (e.g., $\ge 70\%$).
+* **Rule-Based Sensor Anomaly Detection (Implemented):** Flags potentially faulty sensors when consecutive readings remain unchanged (e.g., no change across the last 3 telemetry updates).
+* **Driver & Operator Dashboards (Implemented):** Interactive map showing bin status, critical/urgent counts, simulation clock, and a dedicated driver tablet navigation mode.
+* **Forecasting Layer (Conceptual / Planned):** Future roadmap includes time-series fill-level forecasting (3–24h horizon) incorporating seasonal tourism influx once real municipal sensor logs are collected.
 
-## Key Benchmark Results (Simulation & Pitch Evaluation)
-| Metric | Impact |
+## Simulation Setup & Benchmark Results
+> **Synthetic Data Disclosure:** All sensor telemetry (`FET-SYN-001` to `FET-SYN-150`) is **synthetic data generated over real Fethiye district coordinates** to simulate municipal collection scenarios, rather than live municipal hardware feeds.
+
+| Metric | Simulation Impact (vs. Static Routes) |
 | :--- | :--- |
-| **Fuel Consumption** | **-63.5%** reduction vs. static routes |
-| **Total Operational Time** | **-58.3%** reduction |
-| **On-Time Collection Rate** | **98%** target reliability |
+| **Fuel Consumption** | **-63.5%** estimated reduction |
+| **Total Operational Time** | **-58.3%** estimated reduction |
+| **On-Time Collection Rate** | **98%** simulated target |
 
 ## Tech Stack
-* **Optimization & Backend:** Python, Google OR-Tools, Predictive ML Modeling
-* **Frontend & Navigation:** React (Driver Tablet Dashboard), Google Maps Integration
-* **IoT Layer:** Hardware-agnostic ultrasonic sensor ingestion
+* **Frontend:** React, Interactive Web Mapping (Leaflet), Google Maps Integration
+* **Backend & Routing:** Python, Google OR-Tools (VRP)
+* **Data & Telemetry:** Synthetic Fethiye geospatial sensor dataset (150 simulated ultrasonic nodes)
 
-## Visual Previews
+## Visual Previews & Demo
 - **Demo Video:** [Watch the Live Prototype Demo](https://youtu.be/M6VN0sOYjSo)
-![Driver Dashboard](assets/dashboard.png) 
-![Route Optimization Comparison](assets/route-comparison.png)
+
+<!-- Dosya adlarini kendi assets/ klasorundekilerle ayni tut -->
+![Driver Navigation Dashboard](assets/dashboard.png)
+*Driver tablet navigation view displaying the active optimized collection route (Turkish UI).*
+
+![Operator Map and Anomaly Dashboard](assets/route-comparison.png)
+*Operator dashboard mapping 150 simulated Fethiye bins (`FET-SYN-*`), interactive fill-level threshold slider, and rule-based sensor anomaly alerts (Turkish UI).*
 
 ## Recognition
-* **3rd Place, MSKÜ Hackathon:** Built and pitched a working route-optimization prototype under strict time constraints.
-* **EIT Jumpstarter 2026:** Selected into the Urban Mobility cohort as Team Passione.
+* **3rd Place, MSKÜ Hackathon (2026):** Built and pitched the working SmartWaste prototype under strict time constraints.
+* **EIT Jumpstarter 2026 (Urban Mobility Cohort):** Selected into the Urban Mobility cohort as Team Passione.
