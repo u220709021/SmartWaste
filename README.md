@@ -53,8 +53,7 @@ flowchart LR
 ![Operator Map and Anomaly Dashboard](assets/route-comparison.png)
 *Operator dashboard mapping 150 simulated Fethiye bins (`FET-SYN-*`), interactive fill-level threshold slider, and rule-based sensor anomaly alerts (Turkish UI).*
 
-<img width="225" height="212" alt="urban" src="https://github.com/user-attachments/assets/036628c2-56a8-470a-9617-20da6a889d27" />
-
 ## Recognition
 * **3rd Place, MSKÜ Hackathon (2026):** Built and pitched the working SmartWaste prototype under strict time constraints.
 * **EIT Jumpstarter 2026 (Urban Mobility Cohort):** Selected into the Urban Mobility cohort as Team Passione.
+<img width="225" height="212" alt="urban" src="https://github.com/user-attachments/assets/036628c2-56a8-470a-9617-20da6a889d27" />
